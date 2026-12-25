@@ -18,6 +18,7 @@ class CustomTreeQueryset(QuerySet):
 
 class CustomTreeManager(TreeManager):
     def get_queryset(self):
+        # No super() on purpose: tests managers that lose the tree ordering.
         return CustomTreeQueryset(model=self.model, using=self._db)
 
 
